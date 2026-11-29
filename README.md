@@ -17,6 +17,8 @@ python -m lab --workspace work
 
 Il primo comando esegue i test. Il secondo usa risposte prestabilite, verifica le proposte e scrive i rapporti in `work/demo/r/`. Ripetere il comando sulla stessa cartella conserva la quiescenza. Una cartella nuova identifica una replica indipendente.
 
+Per avviare un progetto scientifico specifico, usare `python -m lab --research "Una griglia esplicita migliora l’accordo fra revisori?"`. Il direttorio sceglie la proposta, gli specialisti redigono e criticano il protocollo e il voto finale decide se è pronto per la raccolta dati. Una cartella per domanda mantiene separata la memoria di ogni progetto. Aggiungere `--live` per usare i modelli configurati.
+
 Per interrogare un endpoint compatibile con Chat Completions, configurare nell'ambiente `LAB_MODEL`, `LAB_API_KEY` e, per un endpoint diverso da OpenAI, `LAB_BASE_URL`. Eseguire `python -m lab --live --workspace work`. Aggiungere `--image campione.png` per inviare un'immagine ai ruoli visivi. Per modelli eterogenei usare `--models percorso.json` con due oggetti, `providers` e `assignments`. Il primo associa ogni alias a `kind`, `model`, `api_key_env`, `vision` e, se necessario, `base_url`. Il secondo associa ogni ID in `config/genome.json` a uno degli alias. I trasporti disponibili sono openai, anthropic, gemini e openai-compatible.
 
 ## Cloud

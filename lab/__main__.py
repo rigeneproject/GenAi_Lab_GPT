@@ -1,5 +1,6 @@
 """Ingresso del pilota locale e del job cloud."""
 import argparse
+import hashlib
 import json
 import os
 from collections import Counter
@@ -35,6 +36,8 @@ def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--workspace", type=Path, default=Path("work"))
     parser.add_argument("--image", action="append", default=[])
+    parser.add_argument("--research", metavar="DOMANDA",
+                        help="Sviluppa e rivede un protocollo per una domanda specifica")
     parser.add_argument("--models", type=Path, default=os.getenv("LAB_MODELS_FILE"),
                         help="Configurazione provider e assegnazioni per agente")
     args = parser.parse_args()
@@ -59,6 +62,12 @@ def main():
     images = load_attachments(args.image)
     client = ModelClient(config, demo=not args.live)
     root = args.workspace / mode
+    if args.research is not None:
+        question = args.research.strip()
+        if not 1 <= len(question) <= 2000:
+            parser.error("La domanda deve contenere da 1 a 2000 caratteri")
+        config["track"] = "research"
+        root = root / "projects" / hashlib.sha256(question.encode()).hexdigest()[:16]
     # Il lock esterno protegge il controllo del limite anche tra due processi.
     with _locked(root / "control"):
         while True:
@@ -71,9 +80,13 @@ def main():
                     return 1
                 if last["decision"] in evolution["quiescent_decisions"]:
                     break
+                if last["decision"] == "ready":
+                    break
             if len(history) >= genome["max_cycles"]:
                 break
             objective = evolution["after_adopt"] if read_state(root)["cycle"] else genome["objective"]
+            if args.research is not None:
+                objective = question
             meter = Meter(client, genome["max_calls_per_agent"])
             result = run_cycle(config, meter, root, objective, images,
                                genome["calls_per_cycle"] * genome["stop_percent"] // 100)
