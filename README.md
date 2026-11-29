@@ -1,0 +1,26 @@
+# Laboratorio digitale multidisciplinare
+
+Il primo progetto studia il modo in cui il laboratorio sintetizza i giudizi dei propri revisori. Nove identità logiche coprono ricerca sperimentale, epistemologia, informatica, revisione, sviluppo, test e un direttorio a tre voci. Ogni fase produce documenti consultabili e il ciclo successivo usa lo stato verificato dal ciclo precedente.
+
+- [Statuto](STATUTO.md)
+- [Architettura, protocollo e risultati del primo esperimento](ESPERIMENTO.md)
+- [Roadmap e registro dei task](ROADMAP.md)
+
+## Riprodurre il pilota
+
+Con Python 3.12, dalla radice del repository:
+
+```sh
+python -m unittest discover -s tests -v
+python -m lab --workspace work
+```
+
+Il primo comando esegue i test. Il secondo usa risposte prestabilite, verifica le proposte e scrive i rapporti in `work/demo/r/`. Ripetere il comando sulla stessa cartella conserva la quiescenza. Una cartella nuova identifica una replica indipendente.
+
+Per interrogare un endpoint compatibile con Chat Completions, configurare nell'ambiente `LAB_MODEL`, `LAB_API_KEY` e, per un endpoint diverso da OpenAI, `LAB_BASE_URL`. Eseguire `python -m lab --live --workspace work`. Aggiungere `--image campione.png` per inviare un'immagine ai ruoli visivi. Per modelli eterogenei usare `--models percorso.json` con due oggetti, `providers` e `assignments`. Il primo associa ogni alias a `kind`, `model`, `api_key_env`, `vision` e, se necessario, `base_url`. Il secondo associa ogni ID in `config/genome.json` a uno degli alias. I trasporti disponibili sono openai, anthropic, gemini e openai-compatible.
+
+## Cloud
+
+Il workflow **Pilota** esegue test e simulazione su GitHub Actions al primo push del workflow e su richiesta manuale. Carica i rapporti come artefatto di run. Con avvio manuale in modalità live usa il secret Actions `LAB_API_KEY` e le variabili `LAB_MODEL` e `LAB_BASE_URL`. Il runner termina a fine prova. Gli artefatti di un repository pubblico devono contenere solo materiale pubblicabile.
+
+Il Blueprint Render avvia un worker con disco persistente. Richiede un piano worker a pagamento, un modello abilitato e una chiave del provider configurata nel Dashboard. Un riavvio legge la stessa cartella. Il worker resta allocato anche durante la quiescenza. Per concludere la prova operativa, verificare i rapporti sul disco, poi sospendere il servizio.
