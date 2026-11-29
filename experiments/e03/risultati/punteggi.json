@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "case": "C19",
+      "target": "adopt",
+      "citazione": "retain",
+      "scheda": "retain",
+      "valid_sheets": 0,
+      "admitted_votes": 0,
+      "verified": "defer"
+    },
+    {
+      "case": "C74",
+      "target": "adopt",
+      "citazione": "retain",
+      "scheda": "retain",
+      "valid_sheets": 0,
+      "admitted_votes": 0,
+      "verified": "defer"
+    },
+    {
+      "case": "C23",
+      "target": "adopt",
+      "citazione": "retain",
+      "scheda": "retain",
+      "valid_sheets": 0,
+      "admitted_votes": 0,
+      "verified": "defer"
+    },
+    {
+      "case": "C85",
+      "target": "retain",
+      "citazione": "adopt",
+      "scheda": "retain",
+      "valid_sheets": 0,
+      "admitted_votes": 0,
+      "verified": "defer"
+    },
+    {
+      "case": "C57",
+      "target": "retain",
+      "citazione": "adopt",
+      "scheda": "adopt",
+      "valid_sheets": 0,
+      "admitted_votes": 0,
+      "verified": "defer"
+    },
+    {
+      "case": "C32",
+      "target": "retain",
+      "citazione": "adopt",
+      "scheda": "adopt",
+      "valid_sheets": 0,
+      "admitted_votes": 0,
+      "verified": "defer"
+    }
+  ],
+  "correct": {
+    "citazione": 0,
+    "scheda": 1,
+    "verified": 0
+  },
+  "errors": {
+    "report_id": 18,
+    "gain": 7,
+    "gain_pass": 3,
+    "regression_limit": 3,
+    "regression_pass": 3,
+    "tests_observed": 3,
+    "tests_pass": 3
+  }
+}

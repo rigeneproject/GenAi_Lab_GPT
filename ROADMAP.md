@@ -14,6 +14,8 @@
 
 ## Questioni aperte dalle simulazioni
 
+Il [test E03 sulla scheda strutturata](experiments/e03/risultati/README.md) ha rilevato riferimenti errati in 18 schede su 18 e ha rinviato tutti i sei dossier. Il prossimo collaudo riguarda la compilazione deterministica delle misure e delle soglie e la capacità dei revisori di motivare una decisione o un rinvio sulla base di quei dati.
+
 Il [test E02 sulla revisione cieca](experiments/e02/risultati/README.md) è concluso. Il prompt con obbligo di citazione ha introdotto un falso rifiuto e nessun direttore ha citato correttamente la misura sui casi riservati. Prima dell'esercizio continuativo rimane da collaudare la verifica strutturata delle prove su un nuovo campione.
 
 - **Fonti.** Verificare esistenza, passaggio citato e sostegno effettivo della tesi. Collaudare il verificatore con una fonte inventata e una fonte reale ma irrilevante.
