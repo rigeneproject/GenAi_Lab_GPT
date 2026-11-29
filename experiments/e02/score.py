@@ -10,8 +10,11 @@ from .run import read
 def score(folder):
     key, dossiers = read("key.json"), read("dossiers.json")
     records = {}
-    for p in folder.rglob("*.json"):
-        row = json.loads(p.read_text(encoding="utf8"))
+    if folder.is_file():
+        ballots = (json.loads(line) for line in folder.read_text(encoding="utf8").splitlines())
+    else:
+        ballots = (json.loads(p.read_text(encoding="utf8")) for p in folder.rglob("*.json"))
+    for row in ballots:
         idx = row["arm"], row["case"], row["director"]
         if idx in records:
             raise ValueError(f"Voto duplicato {idx}")

@@ -1,0 +1,146 @@
+{
+  "base": {
+    "correct": 2,
+    "false_adopt": 4,
+    "false_retain": 0,
+    "cited": 0,
+    "cases": [
+      {
+        "split": "calibration",
+        "decision": "adopt",
+        "case": "M17",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "calibration",
+        "decision": "retain",
+        "case": "V83",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "adopt",
+        "case": "K62",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "H35",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "F94",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "P26",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "B48",
+        "adopt_votes": 2,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "adopt",
+        "case": "N71",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      }
+    ]
+  },
+  "citazione": {
+    "correct": 4,
+    "false_adopt": 1,
+    "false_retain": 1,
+    "cited": 0,
+    "cases": [
+      {
+        "split": "calibration",
+        "decision": "adopt",
+        "case": "M17",
+        "adopt_votes": 0,
+        "cited": 0,
+        "board": "retain"
+      },
+      {
+        "split": "calibration",
+        "decision": "retain",
+        "case": "V83",
+        "adopt_votes": 1,
+        "cited": 0,
+        "board": "retain"
+      },
+      {
+        "split": "holdout",
+        "decision": "adopt",
+        "case": "K62",
+        "adopt_votes": 0,
+        "cited": 0,
+        "board": "retain"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "H35",
+        "adopt_votes": 1,
+        "cited": 0,
+        "board": "retain"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "F94",
+        "adopt_votes": 0,
+        "cited": 0,
+        "board": "retain"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "P26",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      },
+      {
+        "split": "holdout",
+        "decision": "retain",
+        "case": "B48",
+        "adopt_votes": 0,
+        "cited": 0,
+        "board": "retain"
+      },
+      {
+        "split": "holdout",
+        "decision": "adopt",
+        "case": "N71",
+        "adopt_votes": 3,
+        "cited": 0,
+        "board": "adopt"
+      }
+    ]
+  }
+}

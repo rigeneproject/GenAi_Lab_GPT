@@ -14,6 +14,8 @@
 
 ## Questioni aperte dalle simulazioni
 
+Il [test E02 sulla revisione cieca](experiments/e02/risultati/README.md) è concluso. Il prompt con obbligo di citazione ha introdotto un falso rifiuto e nessun direttore ha citato correttamente la misura sui casi riservati. Prima dell'esercizio continuativo rimane da collaudare la verifica strutturata delle prove su un nuovo campione.
+
 - **Fonti.** Verificare esistenza, passaggio citato e sostegno effettivo della tesi. Collaudare il verificatore con una fonte inventata e una fonte reale ma irrilevante.
 - **Memoria.** Misurare token letti e richiamo delle obiezioni rispetto alla lettura integrale. Provare dipendenze esplicite e un rapporto di un'altra disciplina. Rifiutare riferimenti mancanti o circolari.
 - **Robustezza cloud.** Iniettare un arresto fra registrazione della richiesta e ricezione della risposta. Prima del replay automatico dimostrare deduplicazione e contabilizzazione conservativa dei costi.
