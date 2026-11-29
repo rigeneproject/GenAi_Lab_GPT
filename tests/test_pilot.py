@@ -11,6 +11,27 @@ from lab.providers import ModelClient
 
 
 class PilotTests(unittest.TestCase):
+    def test_unanimous_adoption_of_unchanged_mean_is_blocked(self):
+        config = rules("genome")
+
+        class OverconfidentBoard(ModelClient):
+            def generate(self, agent, task, attachments):
+                response = super().generate(agent, task, attachments)
+                if task["phase"] == "implement":
+                    response["expression"] = "mean(values)"
+                if task["phase"] == "test":
+                    response["cases"] = [{"values": [1, 2, 3], "expected": 2, "tolerance": 0}]
+                if task["phase"] == "evaluate":
+                    response["decision"] = "adopt"
+                return response
+
+        with tempfile.TemporaryDirectory() as directory:
+            result = run_cycle(config, OverconfidentBoard(config, demo=True), directory,
+                               config["objective"], [], max_calls=16)
+        self.assertEqual(result["trial"]["gain"], 0)
+        self.assertEqual(result["adoption_votes_without_passing_trial"], 3)
+        self.assertEqual(result["decision"], "retain")
+
     def test_exhaustion_preserves_baseline_and_reports(self):
         config = rules("genome")
         with tempfile.TemporaryDirectory() as directory:

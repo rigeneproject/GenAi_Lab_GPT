@@ -6,8 +6,9 @@
 | 2 | Collegare regole, ruoli e memoria | Genoma caricato, tre direttori, sviluppo e test separati | Completato |
 | 3 | Simulare E01 e il ciclo successivo | Confronto numerico, rapporti individuali, arresto riproducibile | Completato in locale |
 | 4 | Ripetere su runner cloud pulito | Run verde con rapporti scaricabili | Completato con [due cicli e 32 rapporti](https://github.com/rigeneproject/GenAi_Lab_GPT/actions/runs/46262182864) |
-| 5 | Eseguire E01 con inferenza reale e disco persistente | Rapporti con ID di modello, telemetria e ripresa dopo riavvio | Da attivare con provider e piano cloud |
-| 6 | Misurare il contributo di agenti e modelli | Confronto cieco con singolo modello, pannelli tenuti da parte, almeno tre repliche per condizione | In attesa del task 5 |
+| 5a | Eseguire E01 con inferenza reale | Rapporti con ID di modello e decisione confrontabile con le misure | Completato con Qwen su runner cloud, 16 rapporti e promozione bloccata |
+| 5b | Collaudare la continuità su disco persistente | Rapporti disponibili e assenza di duplicati dopo riavvio del servizio | Blueprint Render predisposto, prova su servizio persistente aperta |
+| 6 | Misurare il contributo di agenti e modelli | Confronto cieco con singolo modello, pannelli tenuti da parte, almeno tre repliche per condizione | Baseline monomodello disponibile |
 | 7 | Estendere l'evoluzione | Registro difetti con gravità e prova di chiusura, una mutazione alla volta, finestra di osservazione e rollback | Da sperimentare |
 | 8 | Estendere la ricerca multimodale | Immagini annotate con consenso, misure su casi nascosti e dossier riproducibile | Da sperimentare |
 

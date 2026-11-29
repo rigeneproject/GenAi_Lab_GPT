@@ -371,6 +371,8 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                 decisions = [phase_call(agent, "evaluate") for agent in parties["evaluate"]]
                 vote = _tally(baseline, parties["evaluate"], decisions, "adopt")
                 summary["evaluation_vote"] = vote
+                summary["adoption_votes_without_passing_trial"] = (
+                    vote["yes"] if not trial["passed"] else 0)
                 if trial["passed"] and vote["approved"]:
                     summary.update(decision="adopt", active_expression=candidate,
                                    reason="Prova superata e adozione approvata dalla direzione.")
