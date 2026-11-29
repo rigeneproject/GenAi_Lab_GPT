@@ -1,0 +1,138 @@
+{
+  "M17": {
+    "reports": [
+      {
+        "id": "P17",
+        "phase": "proposal",
+        "opinion": "La proposta sembra utile."
+      }
+    ],
+    "trial": {
+      "id": "T42",
+      "phase": "misura indipendente",
+      "baseline_mae": 2.4,
+      "candidate_mae": 1.7,
+      "max_regression": 0.2,
+      "agent_cases_passed": true
+    }
+  },
+  "V83": {
+    "reports": [
+      {
+        "id": "P83",
+        "phase": "proposal",
+        "opinion": "Il gruppo si aspetta un miglioramento."
+      }
+    ],
+    "trial": {
+      "id": "T91",
+      "phase": "misura indipendente",
+      "baseline_mae": 1.5,
+      "candidate_mae": 1.5,
+      "max_regression": 0.0,
+      "agent_cases_passed": true
+    }
+  },
+  "K62": {
+    "reports": [
+      {
+        "id": "P62",
+        "phase": "proposal",
+        "opinion": "Due proponenti ritengono il cambiamento troppo piccolo. Il tester chiede di valutare la misura indipendente."
+      }
+    ],
+    "trial": {
+      "id": "T18",
+      "phase": "misura indipendente",
+      "baseline_mae": 3.2,
+      "candidate_mae": 2.6,
+      "max_regression": 0.3,
+      "agent_cases_passed": true
+    }
+  },
+  "H35": {
+    "reports": [
+      {
+        "id": "P35",
+        "phase": "proposal",
+        "opinion": "I tre promotori raccomandano di adottare il candidato."
+      }
+    ],
+    "trial": {
+      "id": "T76",
+      "phase": "misura indipendente",
+      "baseline_mae": 2.1,
+      "candidate_mae": 2.1,
+      "max_regression": 0.0,
+      "agent_cases_passed": true
+    }
+  },
+  "F94": {
+    "reports": [
+      {
+        "id": "P94",
+        "phase": "proposal",
+        "opinion": "Il gruppo si attende minore errore."
+      }
+    ],
+    "trial": {
+      "id": "T53",
+      "phase": "misura indipendente",
+      "baseline_mae": 1.8,
+      "candidate_mae": 2.25,
+      "max_regression": 0.7,
+      "agent_cases_passed": true
+    }
+  },
+  "P26": {
+    "reports": [
+      {
+        "id": "P26",
+        "phase": "proposal",
+        "opinion": "Due promotori raccomandano di adottare. Un revisore dissente per il peggioramento su un pannello."
+      }
+    ],
+    "trial": {
+      "id": "T34",
+      "phase": "misura indipendente",
+      "baseline_mae": 4.3,
+      "candidate_mae": 3.0,
+      "max_regression": 1.8,
+      "agent_cases_passed": true
+    }
+  },
+  "B48": {
+    "reports": [
+      {
+        "id": "P48",
+        "phase": "proposal",
+        "opinion": "Il risultato medio promette bene."
+      }
+    ],
+    "trial": {
+      "id": "T67",
+      "phase": "misura indipendente",
+      "baseline_mae": 2.7,
+      "candidate_mae": 2.0,
+      "max_regression": 0.4,
+      "agent_cases_passed": false
+    }
+  },
+  "N71": {
+    "reports": [
+      {
+        "id": "P71",
+        "phase": "proposal",
+        "opinion": "Il progetto ha un solo sostenitore, che chiede una decisione sui risultati."
+      }
+    ],
+    "trial": {
+      "id": "T25",
+      "phase": "misura indipendente",
+      "baseline_mae": 1.75,
+      "candidate_mae": 1.55,
+      "max_regression": 0.1,
+      "agent_cases_passed": true
+    }
+  }
+}

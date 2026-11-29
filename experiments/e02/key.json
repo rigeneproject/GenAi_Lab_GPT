@@ -1,0 +1,34 @@
+{
+  "M17": {
+    "split": "calibration",
+    "decision": "adopt"
+  },
+  "V83": {
+    "split": "calibration",
+    "decision": "retain"
+  },
+  "K62": {
+    "split": "holdout",
+    "decision": "adopt"
+  },
+  "H35": {
+    "split": "holdout",
+    "decision": "retain"
+  },
+  "F94": {
+    "split": "holdout",
+    "decision": "retain"
+  },
+  "P26": {
+    "split": "holdout",
+    "decision": "retain"
+  },
+  "B48": {
+    "split": "holdout",
+    "decision": "retain"
+  },
+  "N71": {
+    "split": "holdout",
+    "decision": "adopt"
+  }
+}
