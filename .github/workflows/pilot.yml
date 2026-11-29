@@ -1,0 +1,42 @@
+name: Pilota
+on:
+  push:
+    paths:
+      - '.github/workflows/pilot.yml'
+      - 'lab/**'
+      - 'config/**'
+      - 'tests/**'
+  workflow_dispatch:
+    inputs:
+      live:
+        type: boolean
+        default: false
+        description: Usa il provider configurato nei segreti
+permissions:
+  contents: read
+jobs:
+  esperimento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - if: ${{ !inputs.live }}
+        run: python -m lab --workspace work
+      - if: ${{ inputs.live }}
+        env:
+          LAB_API_KEY: ${{ secrets.LAB_API_KEY }}
+          LAB_MODEL: ${{ vars.LAB_MODEL }}
+          LAB_BASE_URL: ${{ vars.LAB_BASE_URL || 'https://api.openai.com/v1' }}
+        run: python -m lab --live --workspace work
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapporti
+          path: work/*/r/
+          if-no-files-found: error

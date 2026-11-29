@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "board_size": 3,
+  "max_cycles": 3,
+  "calls_per_cycle": 20,
+  "stop_percent": 80,
+  "max_calls_per_agent": 3,
+  "objective": "Ridurre l’errore nella sintesi dei giudizi in presenza di un valore estremo conservando i voti individuali.",
+  "agents": [
+    {
+      "id": "fis",
+      "discipline": "Fisica sperimentale",
+      "role": "Ipotesi e misura",
+      "group": "Ricerca",
+      "phases": [
+        "proposal"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "epi",
+      "discipline": "Epistemologia",
+      "role": "Critica dei presupposti",
+      "group": "Ricerca",
+      "phases": [
+        "proposal",
+        "review"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "sys",
+      "discipline": "Informatica",
+      "role": "Alternative architetturali",
+      "group": "Ricerca",
+      "phases": [
+        "proposal"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "rev",
+      "discipline": "Metodologia sperimentale",
+      "role": "Falsificazione",
+      "group": "Revisione",
+      "phases": [
+        "review",
+        "debug"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "dev",
+      "discipline": "Ingegneria software",
+      "role": "Implementazione",
+      "group": "Sviluppo",
+      "phases": [
+        "implement"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "qa",
+      "discipline": "Statistica",
+      "role": "Test funzionali",
+      "group": "Verifica",
+      "phases": [
+        "test"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "dir_sc",
+      "discipline": "Scienze sperimentali",
+      "role": "Direzione scientifica",
+      "group": "Direttorio",
+      "phases": [
+        "council",
+        "evaluate"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "dir_ing",
+      "discipline": "Ingegneria",
+      "role": "Direzione scientifica",
+      "group": "Direttorio",
+      "phases": [
+        "council",
+        "evaluate"
+      ],
+      "provider": "lab",
+      "vision": true
+    },
+    {
+      "id": "dir_um",
+      "discipline": "Scienze umanistiche",
+      "role": "Direzione scientifica",
+      "group": "Direttorio",
+      "phases": [
+        "council",
+        "evaluate"
+      ],
+      "provider": "lab",
+      "vision": true
+    }
+  ]
+}
