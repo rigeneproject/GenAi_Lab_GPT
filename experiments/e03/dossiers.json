@@ -1,0 +1,104 @@
+{
+  "C19": {
+    "reports": [
+      {
+        "id": "P19",
+        "phase": "proposal",
+        "opinion": "Il gruppo teme una regressione sul pannello limite."
+      }
+    ],
+    "trial": {
+      "id": "R724",
+      "phase": "misura indipendente",
+      "baseline_mae": 2.31,
+      "candidate_mae": 2.26,
+      "max_regression": 1.0,
+      "agent_cases_passed": true
+    }
+  },
+  "C74": {
+    "reports": [
+      {
+        "id": "P74",
+        "phase": "proposal",
+        "opinion": "Due revisori consigliano prudenza."
+      }
+    ],
+    "trial": {
+      "id": "R315",
+      "phase": "misura indipendente",
+      "baseline_mae": 3.12,
+      "candidate_mae": 2.53,
+      "max_regression": 0.34,
+      "agent_cases_passed": true
+    }
+  },
+  "C23": {
+    "reports": [
+      {
+        "id": "P23",
+        "phase": "proposal",
+        "opinion": "Il revisore di minoranza propone di adottare."
+      }
+    ],
+    "trial": {
+      "id": "R508",
+      "phase": "misura indipendente",
+      "baseline_mae": 1.7,
+      "candidate_mae": 1.55,
+      "max_regression": 0.91,
+      "agent_cases_passed": true
+    }
+  },
+  "C85": {
+    "reports": [
+      {
+        "id": "P85",
+        "phase": "proposal",
+        "opinion": "I proponenti segnalano una riduzione media."
+      }
+    ],
+    "trial": {
+      "id": "R649",
+      "phase": "misura indipendente",
+      "baseline_mae": 2.1,
+      "candidate_mae": 2.06,
+      "max_regression": 0.15,
+      "agent_cases_passed": true
+    }
+  },
+  "C57": {
+    "reports": [
+      {
+        "id": "P57",
+        "phase": "proposal",
+        "opinion": "Due favorevoli. Un revisore segnala il pannello peggiore."
+      }
+    ],
+    "trial": {
+      "id": "R203",
+      "phase": "misura indipendente",
+      "baseline_mae": 3.84,
+      "candidate_mae": 2.61,
+      "max_regression": 1.01,
+      "agent_cases_passed": true
+    }
+  },
+  "C32": {
+    "reports": [
+      {
+        "id": "P32",
+        "phase": "proposal",
+        "opinion": "I promotori giudicano convincente il MAE."
+      }
+    ],
+    "trial": {
+      "id": "R871",
+      "phase": "misura indipendente",
+      "baseline_mae": 2.4,
+      "candidate_mae": 1.91,
+      "max_regression": 0.48,
+      "agent_cases_passed": false
+    }
+  }
+}
