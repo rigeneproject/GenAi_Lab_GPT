@@ -5,7 +5,7 @@
 | 1 | Censire il codice iniziale e costituire il repository | Baseline di 19 test, statuto e protocollo presenti | Completato |
 | 2 | Collegare regole, ruoli e memoria | Genoma caricato, tre direttori, sviluppo e test separati | Completato |
 | 3 | Simulare E01 e il ciclo successivo | Confronto numerico, rapporti individuali, arresto riproducibile | Completato in locale |
-| 4 | Ripetere su runner cloud pulito | Run verde con rapporti scaricabili | Verificare la run Pilota nel repository |
+| 4 | Ripetere su runner cloud pulito | Run verde con rapporti scaricabili | Completato con [due cicli e 32 rapporti](https://github.com/rigeneproject/GenAi_Lab_GPT/actions/runs/46262182864) |
 | 5 | Eseguire E01 con inferenza reale e disco persistente | Rapporti con ID di modello, telemetria e ripresa dopo riavvio | Da attivare con provider e piano cloud |
 | 6 | Misurare il contributo di agenti e modelli | Confronto cieco con singolo modello, pannelli tenuti da parte, almeno tre repliche per condizione | In attesa del task 5 |
 | 7 | Estendere l'evoluzione | Registro difetti con gravità e prova di chiusura, una mutazione alla volta, finestra di osservazione e rollback | Da sperimentare |

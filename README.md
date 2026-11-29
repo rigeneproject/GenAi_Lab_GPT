@@ -21,6 +21,8 @@ Per interrogare un endpoint compatibile con Chat Completions, configurare nell'a
 
 ## Cloud
 
+Il workflow **E01 con Qwen** esegue anche l'inferenza sul runner cloud. Scarica il modello testuale Qwen2.5-1.5B-Instruct quantizzato Q4_K_M e llama.cpp, verifica entrambe le impronte SHA-256 e avvia il server su loopback. Ogni identità riceve un incarico distinto con uscita JSON vincolata. Il dossier è l'artefatto `dossier-qwen` della run. Il file del workflow fissa revisione dei pesi e versione del runtime. La misura riguarda un unico modello condiviso da nove ruoli.
+
 Il workflow **Pilota** esegue test e simulazione su GitHub Actions al primo push del workflow e su richiesta manuale. Carica i rapporti come artefatto di run. Con avvio manuale in modalità live usa il secret Actions `LAB_API_KEY` e le variabili `LAB_MODEL` e `LAB_BASE_URL`. Il runner termina a fine prova. Gli artefatti di un repository pubblico devono contenere solo materiale pubblicabile.
 
 Il Blueprint Render avvia un worker con disco persistente. Richiede un piano worker a pagamento, un modello abilitato e una chiave del provider configurata nel Dashboard. Un riavvio legge la stessa cartella. Il worker resta allocato anche durante la quiescenza. Per concludere la prova operativa, verificare i rapporti sul disco, poi sospendere il servizio.

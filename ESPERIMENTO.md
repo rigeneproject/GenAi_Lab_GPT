@@ -29,4 +29,6 @@ Tre casi funzionali per ciclo, 16 rapporti per ciclo. Nel primo ciclo i cinque p
 
 ## Diagnosi operativa
 
+Un controllo esplorativo successivo, escluso dalla selezione del candidato, mostra perché conservare il dissenso. Fissando il riferimento a 50, il pannello [48, 49, 50, 51, 100] dà errore 9,6 per la media e zero per la mediana. Sul pannello [50, 68, 69, 70, 71] quattro giudizi condividono un errore nella stessa direzione. L'errore della media sale a 15,6 e quello della mediana a 19. La singola voce vicina al riferimento contiene l'informazione più accurata. È un controesempio costruito, riproducibile con `lab.bench.aggregate`; per decidere se il problema si verifica in pratica occorrono voti indipendenti su casi con risposta nota.
+
 Gli esperimenti precedenti hanno evidenziato convergenza precoce, fonti inventate, costi crescenti e fragilità dopo un riavvio. Qui le proposte e i voti della stessa fase sono raccolti senza mostrare i contributi precedenti della fase, il budget arresta le chiamate e il benchmark usa una verità di riferimento calcolabile. Rimangono da verificare l'indipendenza fra modelli, il recupero di un singolo ticket e la verifica delle affermazioni bibliografiche. L'assenza di miglioramento nel secondo ciclo mostra il limite delle risposte fisse. Il prossimo confronto deve usare pannelli nuovi, anche con più dissenzienti concordi.
