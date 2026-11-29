@@ -1,0 +1,50 @@
+name: E01 con Qwen
+on:
+  push:
+    paths: ['.github/workflows/qwen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  laboratorio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Carica modello e motore verificati
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o runtime.tgz https://github.com/ggml-org/llama.cpp/releases/download/b12844/llama-b12844-bin-ubuntu-x64.tar.gz
+          echo 'a123f9817a00af6d797d58a0d1c290cbeeeefeb8b5ad1324c3c2f4212c41a883  runtime.tgz' | sha256sum -c
+          tar -xzf runtime.tgz
+          curl -fsSL --retry 3 -o model.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf
+          echo '6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  model.gguf' | sha256sum -c
+      - name: Esegui gli agenti sul runner
+        run: |
+          engine=$(find "$RUNNER_TEMP" -name llama-server -type f -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$engine"):${LD_LIBRARY_PATH:-}"
+          "$engine" -m "$RUNNER_TEMP/model.gguf" --alias qwen2.5-1.5b-instruct-q4_k_m -c 32768 -np 1 --port 8080 > "$RUNNER_TEMP/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..90}; do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then break; fi
+            if ! kill -0 "$pid"; then tail -40 "$RUNNER_TEMP/server.log"; exit 1; fi
+            sleep 1
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          agents = json.loads(Path("config/genome.json").read_text())["agents"]
+          provider = {"kind":"openai-compatible","model":"qwen2.5-1.5b-instruct-q4_k_m",
+                      "base_url":"http://127.0.0.1:8080/v1","timeout":360,"schema_output":True}
+          Path("models.json").write_text(json.dumps({"providers":{"runner":provider},
+              "assignments":{a["id"]:"runner" for a in agents}}))
+          PY
+          python -m lab --live --models models.json --workspace work
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dossier-qwen
+          path: work/live/r/

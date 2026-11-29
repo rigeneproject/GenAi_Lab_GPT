@@ -316,7 +316,8 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                 phase_call(agent, "proposal")
             proposals = list(reports)
             for agent, target in _review_pairs(proposals, parties["review"]):
-                phase_call(agent, "review", target=target)
+                schema = _object(**{**SCHEMAS["review"]["properties"], "target": _choice(target)})
+                call(agent, "review", INSTRUCTIONS["review"], schema, {"target": target})
             council_schema = SCHEMAS["council"]
             instructions = INSTRUCTIONS["council"] + " Esprimi la confidenza in punti da 0 a 100."
             if track == "research":
