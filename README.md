@@ -5,6 +5,7 @@ Il primo progetto studia il modo in cui il laboratorio sintetizza i giudizi dei 
 - [Statuto](STATUTO.md)
 - [Architettura, protocollo e risultati del primo esperimento](ESPERIMENTO.md)
 - [Roadmap e registro dei task](ROADMAP.md)
+- [Confronto E04 fra revisore singolo e direttorio a pari budget](experiments/e04/README.md)
 
 ## Riprodurre il pilota
 
@@ -16,6 +17,8 @@ python -m lab --workspace work
 ```
 
 Il primo comando esegue i test. Il secondo usa risposte prestabilite, verifica le proposte e scrive i rapporti in `work/demo/r/`. Ripetere il comando sulla stessa cartella conserva la quiescenza. Una cartella nuova identifica una replica indipendente.
+
+Nei nuovi cicli che raggiungono la valutazione del benchmark, `trial.json` conserva la misura originale e `s.json` la scheda con impronte della fonte e delle regole. Ogni voto finale JSON registra l'impronta della scheda ricevuta. Per verificare la catena, ricalcolare `lab.evidence.fingerprint` sul documento JSON decodificato e confrontarlo con l'impronta archiviata.
 
 Per avviare un progetto scientifico specifico, usare `python -m lab --research "Una griglia esplicita migliora l’accordo fra revisori?"`. Il direttorio sceglie la proposta, gli specialisti redigono e criticano il protocollo e il voto finale decide se è pronto per la raccolta dati. Una cartella per domanda mantiene separata la memoria di ogni progetto. Aggiungere `--live` per usare i modelli configurati.
 

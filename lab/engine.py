@@ -374,18 +374,21 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                 _write(folder / "trial.json", _json(source))
                 sheet = evidence_sheet(source["id"], [_load(folder / "trial.json")], [fingerprint(source)])
                 summary["evidence_sheet"] = sheet
-                shared.update(trial=trial, eligible=bool(trial["passed"]), evidence_sheet=sheet)
+                eligible = bool(trial["passed"]) and sheet["status"] == "verified"
+                shared.update(trial=trial, eligible=eligible, evidence_sheet=sheet)
                 summary.update(candidate=candidate, trial=trial)
                 decisions = [phase_call(agent, "evaluate") for agent in parties["evaluate"]]
                 vote = _tally(baseline, parties["evaluate"], decisions, "adopt")
                 summary["evaluation_vote"] = vote
                 summary["adoption_votes_without_passing_trial"] = (
-                    vote["yes"] if not trial["passed"] else 0)
-                if trial["passed"] and sheet["status"] == "verified" and vote["approved"]:
+                    vote["yes"] if not eligible else 0)
+                if eligible and vote["approved"]:
                     summary.update(decision="adopt", active_expression=candidate,
                                    reason="Prova superata e adozione approvata dalla direzione.")
                 else:
                     reason = trial["reason"] if not trial["passed"] else "Adozione respinta dalla direzione."
+                    if trial["passed"] and sheet["status"] != "verified":
+                        reason = "Fonte del benchmark non verificata."
                     summary.update(decision="retain", reason=reason)
             summary.update(status="completed", finished=_now())
         except (Exception, KeyboardInterrupt) as exc:

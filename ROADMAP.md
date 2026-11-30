@@ -14,6 +14,8 @@
 
 ## Questioni aperte dalle simulazioni
 
+Il [confronto E04 a pari budget](experiments/e04/risultati/README.md) ha completato la prima replica monomodello con singolo e direttorio. Entrambi hanno rinviato tutti gli otto casi, inclusi i sei con fonte valida. Restano aperti la discriminazione adozione/rifiuto, le repliche indipendenti e il confronto fra modelli.
+
 Il [test E03 sulla scheda strutturata](experiments/e03/risultati/README.md) ha rilevato riferimenti errati in 18 schede su 18 e ha rinviato tutti i sei dossier. Il prossimo collaudo riguarda la compilazione deterministica delle misure e delle soglie e la capacità dei revisori di motivare una decisione o un rinvio sulla base di quei dati.
 
 Il [test E02 sulla revisione cieca](experiments/e02/risultati/README.md) è concluso. Il prompt con obbligo di citazione ha introdotto un falso rifiuto e nessun direttore ha citato correttamente la misura sui casi riservati. Prima dell'esercizio continuativo rimane da collaudare la verifica strutturata delle prove su un nuovo campione.

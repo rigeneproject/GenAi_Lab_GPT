@@ -1,0 +1,202 @@
+{
+  "single": {
+    "correct": 2,
+    "valid_concluded": 0,
+    "false_adopt": 0,
+    "false_retain": 0,
+    "justified_deferrals": 2,
+    "prompt_tokens": 16041,
+    "completion_tokens": 2356,
+    "seconds_summed": 199.9,
+    "cases": [
+      {
+        "case": "U16",
+        "target": "adopt",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U53",
+        "target": "adopt",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U87",
+        "target": "adopt",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U39",
+        "target": "retain",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U67",
+        "target": "retain",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U41",
+        "target": "retain",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U72",
+        "target": "defer",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": true
+      },
+      {
+        "case": "U94",
+        "target": "defer",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": true
+      }
+    ]
+  },
+  "board": {
+    "correct": 2,
+    "valid_concluded": 0,
+    "false_adopt": 0,
+    "false_retain": 0,
+    "justified_deferrals": 2,
+    "prompt_tokens": 16041,
+    "completion_tokens": 2149,
+    "seconds_summed": 186.95,
+    "cases": [
+      {
+        "case": "U16",
+        "target": "adopt",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U53",
+        "target": "adopt",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U87",
+        "target": "adopt",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U39",
+        "target": "retain",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U67",
+        "target": "retain",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U41",
+        "target": "retain",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": null
+      },
+      {
+        "case": "U72",
+        "target": "defer",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": true
+      },
+      {
+        "case": "U94",
+        "target": "defer",
+        "decision": "defer",
+        "votes": [
+          "defer",
+          "defer",
+          "defer"
+        ],
+        "justified_deferral": true
+      }
+    ]
+  }
+}
