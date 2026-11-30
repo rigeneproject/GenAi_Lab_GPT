@@ -283,7 +283,8 @@ class ModelClient:
         suffix, body = _message(kind, model, prompt, _images(attachments), settings)
         if kind == "openai-compatible" and settings.get("schema_output"):
             body.update(response_format={"type": "json_schema", "json_schema": {
-                "name": "report", "schema": task["schema"]}}, max_tokens=768, temperature=0.3)
+                "name": "report", "schema": task["schema"]}},
+                max_tokens=settings.get("max_tokens", 768), temperature=0.3)
             if "seed" in settings:
                 body["seed"] = settings["seed"]
         request = Request(base + suffix, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
@@ -298,7 +299,9 @@ class ModelClient:
         if len(raw) > _RESPONSE_LIMIT:
             raise ProviderError("Risposta del provider troppo grande.")
         try:
-            content = _content(kind, json.loads(raw)).strip()
+            payload = json.loads(raw)
+            self.last_usage = payload.get("usage", {})
+            content = _content(kind, payload).strip()
             fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", content, re.DOTALL | re.IGNORECASE)
             return json.loads(fenced.group(1) if fenced else content)
         except (AttributeError, IndexError, KeyError, TypeError, ValueError, RecursionError):

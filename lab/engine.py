@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .bench import aggregate, run_trial, validate_expression
+from .evidence import evidence_sheet, fingerprint
 
 
 PHASES = ("proposal", "review", "council", "implement", "debug", "test", "evaluate")
@@ -293,6 +294,8 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                       "group": agent["group"], "role": agent["role"], "discipline": agent["discipline"],
                       "provider": provider, "model": agent.get("model") or settings.get("model", ""),
                       "time": _now(), "phase": phase, "content": result}
+            if phase == "evaluate" and "evidence_sheet" in shared:
+                record["evidence_sha256"] = fingerprint(shared["evidence_sheet"])
             name = "a" + record["id"]
             _write(folder / (name + ".md"), _record_markdown(record))
             _write(folder / (name + ".json"), _json(record))
@@ -366,14 +369,19 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                         trial["decision_domain_passed"] = True
                     except ValueError as exc:
                         trial.update(passed=False, decision_domain_passed=False, reason=str(exc))
-                shared.update(trial=trial, eligible=bool(trial["passed"]))
+                source = {"id": f"{folder.name}/trial", "issuer": "benchmark", "trial": trial,
+                          "baseline": baseline, "candidate": candidate}
+                _write(folder / "trial.json", _json(source))
+                sheet = evidence_sheet(source["id"], [_load(folder / "trial.json")], [fingerprint(source)])
+                summary["evidence_sheet"] = sheet
+                shared.update(trial=trial, eligible=bool(trial["passed"]), evidence_sheet=sheet)
                 summary.update(candidate=candidate, trial=trial)
                 decisions = [phase_call(agent, "evaluate") for agent in parties["evaluate"]]
                 vote = _tally(baseline, parties["evaluate"], decisions, "adopt")
                 summary["evaluation_vote"] = vote
                 summary["adoption_votes_without_passing_trial"] = (
                     vote["yes"] if not trial["passed"] else 0)
-                if trial["passed"] and vote["approved"]:
+                if trial["passed"] and sheet["status"] == "verified" and vote["approved"]:
                     summary.update(decision="adopt", active_expression=candidate,
                                    reason="Prova superata e adozione approvata dalla direzione.")
                 else:

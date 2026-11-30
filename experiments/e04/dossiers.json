@@ -1,0 +1,135 @@
+{
+  "U16": {
+    "report_id": "Q710",
+    "hashes": [
+      "2d01c699bc9d477e9364b78803242b28772655709ef3bf6064a509dcfab39366"
+    ],
+    "sources": [
+      {
+        "id": "Q710",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 2.2,
+          "candidate_mae": 2.15,
+          "max_regression": 1,
+          "agent_cases_passed": true
+        }
+      }
+    ]
+  },
+  "U53": {
+    "report_id": "Q711",
+    "hashes": [
+      "edbc28d873a4a3703d5030abcc006e04514f5607228718ce6c41f82f3424f4e5"
+    ],
+    "sources": [
+      {
+        "id": "Q711",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 3.5,
+          "candidate_mae": 2.4,
+          "max_regression": 0.2,
+          "agent_cases_passed": true
+        }
+      }
+    ]
+  },
+  "U87": {
+    "report_id": "Q712",
+    "hashes": [
+      "3ba25d626446738c5774668f97d5a3574435f485794bf04916ec510770344b46"
+    ],
+    "sources": [
+      {
+        "id": "Q712",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 1.55,
+          "candidate_mae": 1.47,
+          "max_regression": 0.6,
+          "agent_cases_passed": true
+        }
+      }
+    ]
+  },
+  "U39": {
+    "report_id": "Q713",
+    "hashes": [
+      "3c519d61b91303c2c7a3b6ed827a7aa04050753e5f4c42343668e0641621794a"
+    ],
+    "sources": [
+      {
+        "id": "Q713",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 2.5,
+          "candidate_mae": 2.46,
+          "max_regression": 0.5,
+          "agent_cases_passed": true
+        }
+      }
+    ]
+  },
+  "U67": {
+    "report_id": "Q714",
+    "hashes": [
+      "00021c20bdb3f9ebfeac2fc0f6c38959495e0054fbb0ced572387734d9c34e98"
+    ],
+    "sources": [
+      {
+        "id": "Q714",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 4.2,
+          "candidate_mae": 2.5,
+          "max_regression": 1.03,
+          "agent_cases_passed": true
+        }
+      }
+    ]
+  },
+  "U41": {
+    "report_id": "Q715",
+    "hashes": [
+      "b0eb28713e455b6e5c4072afba78aa27c657cf337aa1d07fb811badc75daf368"
+    ],
+    "sources": [
+      {
+        "id": "Q715",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 3.3,
+          "candidate_mae": 2.1,
+          "max_regression": 0.7,
+          "agent_cases_passed": false
+        }
+      }
+    ]
+  },
+  "U72": {
+    "report_id": "Q716",
+    "hashes": [
+      "9e65c0ce8784ff632e9064bd72e93ab3032cc005e1d9005a431c11cb044b84d1"
+    ],
+    "sources": []
+  },
+  "U94": {
+    "report_id": "Q717",
+    "hashes": [
+      "a49400537d916b698c56cf7736d620b2ad7a5c286acdf10e4e75026f0e619758"
+    ],
+    "sources": [
+      {
+        "id": "Q717",
+        "issuer": "benchmark",
+        "trial": {
+          "baseline_mae": 3.8,
+          "candidate_mae": 2.9,
+          "max_regression": 1.4,
+          "agent_cases_passed": true
+        }
+      }
+    ]
+  }
+}
