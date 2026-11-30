@@ -1,0 +1,68 @@
+name: E05 confronto modello e protocollo
+on:
+  push:
+    paths: ['.github/workflows/e05.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  laboratorio:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - size: 1.5b
+            repo: Qwen2.5-1.5B-Instruct-GGUF
+            revision: 91cad51170dc346986eccefdc2dd33a9da36ead9
+            digest: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+          - size: 3b
+            repo: Qwen2.5-3B-Instruct-GGUF
+            revision: 7dabda4d13d513e3e842b20f0d435c732f172cbe
+            digest: 626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Carica modello e motore verificati
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o runtime.tgz https://github.com/ggml-org/llama.cpp/releases/download/b12844/llama-b12844-bin-ubuntu-x64.tar.gz
+          echo 'a123f9817a00af6d797d58a0d1c290cbeeeefeb8b5ad1324c3c2f4212c41a883  runtime.tgz' | sha256sum -c
+          tar -xzf runtime.tgz
+          curl -fsSL --retry 3 -o model.gguf https://huggingface.co/Qwen/${{ matrix.repo }}/resolve/${{ matrix.revision }}/qwen2.5-${{ matrix.size }}-instruct-q4_k_m.gguf
+          echo '${{ matrix.digest }}  model.gguf' | sha256sum -c
+      - name: Esegui gli agenti sul runner
+        run: |
+          engine=$(find "$RUNNER_TEMP" -name llama-server -type f -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$engine"):${LD_LIBRARY_PATH:-}"
+          "$engine" -m "$RUNNER_TEMP/model.gguf" --alias qwen2.5-${{ matrix.size }}-instruct-q4_k_m -c 2048 -np 1 --port 8080 > "$RUNNER_TEMP/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..90}; do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then break; fi
+            if ! kill -0 "$pid"; then tail -40 "$RUNNER_TEMP/server.log"; exit 1; fi
+            sleep 1
+          done
+          python -m experiments.e05.run ${{ matrix.size }} ballots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voti-${{ matrix.size }}
+          path: ballots/
+          if-no-files-found: error
+  verifica:
+    needs: laboratorio
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voti-*
+          path: voti
+      - run: python -m experiments.e05.score voti > risultati.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: risultati-e05
+          path: risultati.json

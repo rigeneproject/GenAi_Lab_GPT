@@ -35,13 +35,10 @@ class PilotTests(unittest.TestCase):
     def test_exhaustion_preserves_baseline_and_reports(self):
         config = rules("genome")
         with tempfile.TemporaryDirectory() as directory:
-            result = run_cycle(config, ModelClient(config, demo=True), directory,
-                               config["objective"], [], max_calls=2)
-            self.assertEqual(result["status"], "failed")
-            self.assertEqual(result["active_expression"], "mean(values)")
-            self.assertEqual(result["calls"], 2)
-            folder = Path(directory) / "r" / result["cycle"]
-            self.assertEqual(len(list(folder.glob("a*.json"))), 2)
+            with self.assertRaisesRegex(ValueError, "Preflight"):
+                run_cycle(config, ModelClient(config, demo=True), directory,
+                          config["objective"], [], max_calls=2)
+            self.assertFalse((Path(directory) / "r").exists())
 
     def test_blind_first_round_and_sealed_ballots(self):
         config = rules("genome")

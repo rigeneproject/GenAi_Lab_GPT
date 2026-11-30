@@ -3,11 +3,13 @@
 import json
 import math
 import os
+import secrets
+from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .bench import aggregate, run_trial, validate_expression
+from .bench import MAX_TEST_TOLERANCE, aggregate, independent_cases, run_trial, validate_expression
 from .evidence import evidence_sheet, fingerprint
 
 
@@ -28,7 +30,7 @@ def _choice(*values):
 
 
 CASE = _object(values={"type": "array", "items": NUMBER, "minItems": 1, "maxItems": 64},
-               expected=NUMBER, tolerance=NUMBER)
+               expected=NUMBER, tolerance={"type": "number", "minimum": 0, "maximum": MAX_TEST_TOLERANCE})
 SCHEMAS = {
     "proposal": _object(claim=TEXT, prediction=TEXT, limitation=TEXT, experiment=TEXT),
     "review": _object(target=TEXT, assessment=TEXT, objection=TEXT, check=TEXT),
@@ -243,14 +245,32 @@ def _role_map(agents):
     return parties
 
 
-def run_cycle(config, client, workspace, objective, attachments, max_calls):
+def planned_calls(parties):
+    proposals = [{"agent": a["id"], "id": a["id"]} for a in parties["proposal"]]
+    counts = Counter(a["id"] for a, _ in _review_pairs(proposals, parties["review"]))
+    for phase in ("proposal", "council", "implement", "debug", "implement", "test", "evaluate"):
+        counts.update(a["id"] for a in parties[phase])
+    return dict(counts)
+
+
+def run_cycle(config, client, workspace, objective, attachments, max_calls, *, recover=None):
     workspace = Path(workspace)
     with _locked(workspace):
         dirs = _cycles(workspace)
+        parties = _role_map(config["agents"])
+        plan = planned_calls(parties)
+        if sum(plan.values()) > max_calls or max(plan.values()) > config.get("max_calls_per_agent", max_calls):
+            raise ValueError(f"Preflight: servono {sum(plan.values())} chiamate, per agente {plan}; "
+                             f"disponibili {max_calls}, quota individuale {config.get('max_calls_per_agent', max_calls)}")
         state = read_state(workspace)
         baseline = state["active_expression"] if state["cycle"] else config.get("initial_expression", DEFAULT)
         validate_expression(baseline)
         memory = _read_memory(dirs[0]) if dirs else {}
+        if memory and memory["summary"]["status"] != "completed":
+            if recover != dirs[0].name:
+                raise ValueError(f"Ripartenza esplicita richiesta per {dirs[0].name}")
+        elif recover is not None:
+            raise ValueError("Il ciclo indicato per il recupero non è l'ultimo tentativo interrotto")
         if memory and memory["summary"]["status"] == "running":
             memory["summary"].update(status="interrupted", finished=_now(), decision="retain",
                                      active_expression=baseline, reason="Il processo precedente è terminato prima del commit.")
@@ -264,6 +284,10 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                    "decision": "retain", "calls": 0, "reason": ""}
         manifest = [{"name": item["name"], "mime": item["mime"], "bytes": len(item["data"])} for item in attachments]
         summary["attachments"] = manifest
+        summary["planned_calls"] = plan
+        if recover:
+            summary["recovery"] = {"from_cycle": recover, "prior_calls": memory["summary"].get("calls", 0),
+                                   "policy": "new_attempt_from_last_completed_state"}
         _write(folder / "s.json", _json(summary))
         reports = []
         shared = {}
@@ -275,6 +299,10 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                        "reports": list(reports), "attachments": manifest, **shared, **(extra_context or {})}
             if phase in ("proposal", "council", "evaluate", "project_board"):
                 context["reports"] = [r for r in reports if r["phase"] != phase]
+            if track == "system" and phase != "evaluate":
+                context["reports"] = [r for r in context["reports"] if r["phase"] != "test"]
+            if phase == "test":
+                context = {"track": track, "reports": [], "attachments": manifest}
             if phase == "review":
                 instructions += " Formula la migliore tesi contraria e indica come distinguerla dalla proposta."
             provider = agent.get("provider", "")
@@ -309,15 +337,23 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
             if track not in ("system", "research"):
                 raise ValueError("Percorso di ricerca sconosciuto")
             agents = config["agents"]
-            parties = _role_map(agents)
             if "board_size" in config and any(len(parties[p]) != config["board_size"]
                                               for p in ("council", "evaluate")):
                 raise ValueError("Direttorio incompatibile col genoma")
             if {a["id"] for a in parties["implement"]} & {a["id"] for a in parties["debug"] + parties["test"]}:
                 raise ValueError("Chi implementa deve essere distinto da chi verifica")
+            if track == "system":
+                seed = secrets.randbits(64)
+                fixed = independent_cases(seed)
+                cases = list(fixed)
+                for agent in parties["test"]:
+                    cases.extend(phase_call(agent, "test")["cases"])
+                protocol = {"seed": seed, "independent": fixed, "cases": cases}
+                _write(folder / "test-plan.json", _json(protocol))
+                summary["test_plan_sha256"] = fingerprint(protocol)
             for agent in parties["proposal"]:
                 phase_call(agent, "proposal")
-            proposals = list(reports)
+            proposals = [r for r in reports if r["phase"] == "proposal"]
             for agent, target in _review_pairs(proposals, parties["review"]):
                 schema = _object(**{**SCHEMAS["review"]["properties"], "target": _choice(target)})
                 call(agent, "review", INSTRUCTIONS["review"], schema, {"target": target})
@@ -357,9 +393,6 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                                    " Riesamina i rilievi di debug e correggi o conferma il codice.",
                                    SCHEMAS["implement"], {"revision": True})
                     shared["candidate"] = revised["expression"]
-                cases = []
-                for agent in parties["test"]:
-                    cases.extend(phase_call(agent, "test")["cases"])
                 candidate = shared["candidate"]
                 trial = run_trial(baseline, candidate, cases)
                 if trial["passed"]:
@@ -370,7 +403,8 @@ def run_cycle(config, client, workspace, objective, attachments, max_calls):
                     except ValueError as exc:
                         trial.update(passed=False, decision_domain_passed=False, reason=str(exc))
                 source = {"id": f"{folder.name}/trial", "issuer": "benchmark", "trial": trial,
-                          "baseline": baseline, "candidate": candidate}
+                          "baseline": baseline, "candidate": candidate,
+                          "test_plan_sha256": summary["test_plan_sha256"]}
                 _write(folder / "trial.json", _json(source))
                 sheet = evidence_sheet(source["id"], [_load(folder / "trial.json")], [fingerprint(source)])
                 summary["evidence_sheet"] = sheet

@@ -16,6 +16,7 @@ minimo e massimo quando ci sono almeno tre giudizi.
 
 import ast
 import operator
+import random
 import statistics
 
 
@@ -24,6 +25,7 @@ MIN_GAIN = 0.05
 MAX_REGRESSION = 1.0
 MAX_VALUES = 128
 MAX_CASES = 64
+MAX_TEST_TOLERANCE = 1.0
 INPUT_LIMIT = 1_000_000
 CALCULATION_LIMIT = 1_000_000_000
 
@@ -125,12 +127,24 @@ def _reference_panels():
         yield "estremo_alto", target, [target - 4, target - 2, target, target + 2, 100]
 
 
+def independent_cases(seed):
+    """Centri noti per costruzione; nuove istanze congelate prima delle proposte."""
+    rng = random.Random(seed)
+    cases = []
+    for offsets in ((-3, -1, 1, 3), (-1, 0, 0, 1, 24), (-24, -1, 0, 0, 1)):
+        centre = rng.randint(25, 75)
+        values = [centre + offset for offset in offsets]
+        rng.shuffle(values)
+        cases.append(dict(values=values, expected=centre, tolerance=0.001))
+    return cases
+
+
 def _functional_case(candidate, case):
     if not isinstance(case, dict) or not {"values", "expected", "tolerance"} <= case.keys():
         raise ValueError("Ogni caso richiede values, expected e tolerance")
     values = _values(case["values"])
     expected = _number(case["expected"], INPUT_LIMIT, "Il valore atteso")
-    tolerance = _number(case["tolerance"], INPUT_LIMIT, "La tolleranza")
+    tolerance = _number(case["tolerance"], MAX_TEST_TOLERANCE, "La tolleranza")
     if tolerance < 0:
         raise ValueError("La tolleranza deve essere positiva o nulla")
     actual = _evaluate(candidate, values)
